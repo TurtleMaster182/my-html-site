@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Vocabulary Practice</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:1rem; background:#f5f5f5; }
+  h1 { text-align:center; margin-bottom:1rem; }
+  #backButton { display:block; margin:0 auto 1rem auto; padding:0.6rem 1rem; font-size:1rem; cursor:pointer; background:#2196f3; color:white; border:none; border-radius:5px; }
+  #backButton:hover { background:#1976d2; }
+  table { width:100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { border:1px solid #999; padding:0.5rem; text-align:left; }
+  th { background:#333; color:white; }
+  td input { width:100%; border:none; padding:0.3rem; font-size:1rem; box-sizing:border-box; }
+  td input:focus { outline:2px solid #2196f3; }
+  #addRow { margin:1rem 0; padding:0.6rem 1rem; font-size:1rem; cursor:pointer; background:#4caf50; color:white; border:none; border-radius:5px; }
+  #addRow:hover { background:#388e3c; }
+</style>
+</head>
+<body>
+<h1>Japanese Vocabulary Practice</h1>
+<button id="backButton" onclick="location.href='index.html'">Return to Roadmap</button>
+<button id="addRow">Add New Row</button>
+<table id="vocabTable">
+  <thead>
+    <tr>
+      <th>English</th>
+      <th>Hiragana</th>
+      <th>Katakana</th>
+      <th>Romaji</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Rows will be added here -->
+  </tbody>
+</table>
+
+<script>
+const tableBody = document.querySelector('#vocabTable tbody');
+
+// Load saved rows from localStorage
+function loadRows() {
+  const saved = JSON.parse(localStorage.getItem('vocabRows') || '[]');
+  saved.forEach(row => addRow(row));
+}
+
+// Save all rows to localStorage
+function saveRows() {
+  const rows = [];
+  tableBody.querySelectorAll('tr').forEach(tr => {
+    const cells = tr.querySelectorAll('input');
+    rows.push(Array.from(cells).map(c => c.value));
+  });
+  localStorage.setItem('vocabRows', JSON.stringify(rows));
+}
+
+// Add a new row, optionally with existing values
+function addRow(values=['','','','']) {
+  const tr = document.createElement('tr');
+  values.forEach(val => {
+    const td = document.createElement('td');
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = val;
+    input.addEventListener('input', saveRows);
+    td.appendChild(input);
+    tr.appendChild(td);
+  });
+  tableBody.appendChild(tr);
+}
+
+// Add row button
+document.getElementById('addRow').addEventListener('click', () => addRow());
+
+// Initialize
+loadRows();
+</script>
+</body>
+</html>

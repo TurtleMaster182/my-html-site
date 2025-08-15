@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japanese Roadmap App</title>
+<style>
+body { font-family: Arial,sans-serif; margin:0; padding:0; background:#121212; color:#e0e0e0; }
+header { text-align:center; padding:1rem 0; font-size:1.5rem; font-weight:bold; transition: background 0.5s; background:#1f1f1f; color:white; }
+#rank,#completion,#weekDay { text-align:center; margin:0.5rem 0; font-weight:bold; }
+#progressContainer { width:90%; height:20px; background:#333; border-radius:10px; margin:0.5rem auto; overflow:hidden; }
+#progressBar { height:100%; width:0%; background:green; border-radius:10px; }
+table { width:100%; border-collapse: collapse; margin-top:1rem; }
+th,td { padding:0.8rem; text-align:left; border-bottom:1px solid #333; vertical-align:middle; cursor:pointer; }
+th { background:#1f1f1f; color:white; cursor:default; }
+tr:nth-child(even) { background:#1b1b1b; }
+.hira { background-color:#4caf50; color:white; }
+.grammar { background-color:#2196f3; color:white; }
+.vocab { background-color:#ffeb3b; color:black; }
+.kanji { background-color:#ff9800; color:white; }
+.conv { background-color:#f44336; color:white; }
+.review { background-color:#555; color:white; }
+input[type="checkbox"] { transform: scale(1.4); margin-right:0.5rem; cursor:pointer; }
+#vocabButton { display:block; margin:1rem auto; padding:0.8rem 1.2rem; font-size:1rem; background:#2196f3; color:white; border:none; border-radius:5px; cursor:pointer; }
+#vocabButton:hover { background:#1976d2; }
+</style>
+</head>
+<body>
+<header id="mainHeader">Japanese Learning Roadmap</header>
+<div id="rank">Rank: Bronze 1</div>
+<div id="completion">Completion: 0%</div>
+<div id="progressContainer"><div id="progressBar"></div></div>
+<div id="weekDay">Week 1 – Friday</div>
+
+<button id="vocabButton" onclick="location.href='vocabulary.html'">Open Vocabulary Page</button>
+
+<table>
+<tr><th></th><th>Weeks</th><th>Focus</th><th>Goal</th></tr>
+<tbody id="weekTable"></tbody>
+</table>
+
+<script>
+const startDate=new Date('2025-08-15');
+const weekTable=document.getElementById('weekTable');
+const completionDiv=document.getElementById('completion');
+const rankDiv=document.getElementById('rank');
+const weekDayDiv=document.getElementById('weekDay');
+const header=document.getElementById('mainHeader');
+const progressBar=document.getElementById('progressBar');
+
+const roadmap=[
+['1–2','Hiragana','Learn 10–15 characters/week','hira'],
+['3–4','Hiragana','Read simple words, combine characters','hira'],
+['5–6','Katakana','Learn 10–15 characters/week','hira'],
+['7–8','Katakana','Read short sentences, mix Hiragana + Katakana','hira'],
+['9–12','Hiragana + Katakana','Write & read simple phrases (5–10/day)','hira'],
+['13–16','Grammar','Particles は, を, に; make 5–10 sentences/week','grammar'],
+['17–20','Vocabulary','15–20 new words/week','vocab'],
+['21–24','Grammar','1–2 new grammar points/week; practice with sentences','grammar'],
+['25–28','Conversation','Role-play ordering food, greetings','conv'],
+['29–32','Listening','30 min/week Japanese audio','conv'],
+['33–36','Writing','1–3 sentence journal weekly','conv'],
+['37–40','Kanji','Learn 5–10 kanji/week','kanji'],
+['41–44','Conversation','Short dialogues with language partner','conv'],
+['45–48','Review','Hiragana, Katakana, vocab','review'],
+['49–52','Listening & Reading','Short news, remove subtitles gradually','conv'],
+['53–56','Vocabulary','15–20 new words/week, focus on travel','vocab'],
+['57–60','Grammar','More complex structures','grammar'],
+['61–64','Conversation','Travel situation simulations','conv'],
+['65–68','Writing','5–6 sentence journal/week','conv'],
+['69–72','Kanji','5–10 kanji/week, aim for 300–500 by week 78','kanji'],
+['73–76','Listening','Real-life conversations, podcasts, YouTube','conv'],
+['77–78','Simulation','Full travel prep: combine all skills','review']
+];
+
+const encouragingMessages=[
+"Great job! Keep going!","You are doing amazing!","Small steps lead to mastery!",
+"Keep up the pace!","Every character counts!","You're unstoppable!","Learning never stops!",
+"Believe in yourself, you've got this!"
+];
+
+// Notification scheduler
+if("Notification" in window){ Notification.requestPermission(); }
+
+function scheduleNotifications(){
+  const hours=[8,12,16,20];
+  hours.forEach(h=>{
+    const now=new Date();
+    const notifTime=new Date();
+    notifTime.setHours(h,0,0,0);
+    let delay=notifTime-now;
+    if(delay<0) delay+=24*60*60*1000; // schedule next day
+    setTimeout(()=>{
+      if(Notification.permission==='granted'){
+        const msg=encouragingMessages[Math.floor(Math.random()*encouragingMessages.length)];
+        new Notification('Japanese Roadmap', msg);
+      }
+      scheduleNotifications(); // reschedule daily
+    }, delay);
+  });
+}
+scheduleNotifications();
+
+// Create week rows
+function createRow(index,data){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input type="checkbox" class="weekbox" data-id="${index}"></td>
+                 <td>${data[0]}</td><td class="${data[3]}">${data[1]}</td><td>${data[2]}</td>`;
+  tr.addEventListener('click',e=>{
+    if(e.target.tagName!=='INPUT'){
+      const checkbox=tr.querySelector('input');
+      checkbox.checked=!checkbox.checked;
+      localStorage.setItem('week_'+index,checkbox.checked);
+      updateProgress();
+    }
+  });
+  weekTable.appendChild(tr);
+}
+
+// Initialize
+roadmap.forEach((data,i)=>{
+  createRow(i,data);
+  const saved=localStorage.getItem('week_'+i);
+  if(saved==='true') document.querySelector(`input[data-id="${i}"]`).checked=true;
+});
+
+function getProgressBarColor(){
+  const h=new Date().getHours();
+  if(h>=0 && h<8) return 'green';
+  if(h>=8 && h<12){
+    const ratio=(h-8)/4;
+    return `rgb(${Math.round(0*(1-ratio)+135*ratio)},${Math.round(128*(1-ratio)+206*ratio)},${Math.round(0*(1-ratio)+235*ratio)})`;
+  }
+  if(h>=12 && h<16) return 'blue';
+  if(h>=16 && h<19){
+    const ratio=(h-16)/3;
+    return `rgb(${Math.round(0*(1-ratio)+128*ratio)},${Math.round(0*(1-ratio)+0*ratio)},${Math.round(255*(1-ratio)+128*ratio)})`;
+  }
+  if(h>=19 && h<24) return 'red';
+  return 'green';
+}
+
+function animateProgressBar(targetWidth){
+  const start=performance.now();
+  const initialWidth=parseFloat(progressBar.style.width)||0;
+  const duration=600;
+  function step(timestamp){
+    const elapsed=timestamp-start;
+    const t=elapsed/duration;
+    const ease=Math.log10(9*t+1);
+    const current=initialWidth+(targetWidth-initialWidth)*ease;
+    progressBar.style.width=current+'%';
+    progressBar.style.background=getProgressBarColor();
+    if(elapsed<duration) requestAnimationFrame(step);
+    else progressBar.style.width=targetWidth+'%';
+  }
+  requestAnimationFrame(step);
+}
+//
+function updateProgress(){
+  const weekboxes=document.querySelectorAll('.weekbox');
+  let checked=0;
+  weekboxes.forEach(b=>{ if(b.checked) checked++; localStorage.setItem('week_'+b.dataset.id,b.checked); });
+  const total=weekboxes.length;
+  const percent=Math.round((checked/total)*100);
+  completionDiv.textContent=`Completion: ${percent}%`;
+  animateProgressBar(percent);
+
+  const ranks=[
+    {max:5,'name':'Bronze 1'},{max:15,'name':'Bronze 2'},{max:25,'name':'Bronze 3'},
+    {max:35,'name':'Silver 1'},{max:45,'name':'Silver 2'},{max:55,'name':'Silver 3'},
+    {max:65,'name':'Gold 1'},{max:75,'name':'Gold 2'},{max:85,'name':'Gold 3'},
+    {max:92,'name':'Platinum 1'},{max:96,'name':'Platinum 2'},{max:99,'name':'Platinum 3'},
+    {max:100,'name':'Platinum 4'}
+  ];
+  let currentRank='Bronze 1';
+  for(let r of ranks){ if(percent<=r.max){ currentRank=r.name; break; } }
+  rankDiv.textContent=`Rank: ${currentRank}`;
+
+  const today=new Date();
+  const diffWeeks=Math.floor((today-startDate)/(1000*60*60*24*7))+1;
+  const expectedChecked=Math.min(diffWeeks,total);
+  if(checked<expectedChecked) header.style.backgroundColor='red';
+  else if(checked>expectedChecked) header.style.backgroundColor='green';
+  else header.style.backgroundColor='blue';
+}
+
+function updateWeekDay(){
+  const today=new Date();
+  const diffDays=Math.floor((today-startDate)/(1000*60*60*24));
+  const currentWeek=Math.floor(diffDays/7)+1;
+  const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  weekDayDiv.textContent=`Week ${currentWeek} – ${dayNames[today.getDay()]}`;
+}
+
+updateProgress();
+updateWeekDay();
+setInterval(updateWeekDay,60000);
+</script>
+</body>
+</html>
