@@ -1,290 +1,400 @@
-import React from 'react';
-import { Zap, ShieldAlert, Cpu, Battery, Gauge, Flame, Sparkles, AlertTriangle, Radio } from 'lucide-react';
-
-const CAR_IMAGE = "1000037058.jpg";
-
-const PageCover = () => (
-  <div className="min-h-screen bg-black text-white flex flex-col justify-between p-4 md:p-8 relative overflow-hidden snap-start font-sans">
-    {/* Y2K Graphic Background Accents */}
-    <div className="absolute inset-0 bg-[radial-gradient(#facc15_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
-    <div className="absolute top-0 right-0 w-96 h-96 bg-fuchsia-600/30 rounded-full blur-3xl -z-0"></div>
-    <div className="absolute bottom-0 left-0 w-96 h-96 bg-yellow-500/20 rounded-full blur-3xl -z-0"></div>
-
-    {/* Top Header / Banner */}
-    <div className="z-10 flex justify-between items-center bg-yellow-400 text-black px-4 py-2 font-black italic -skew-x-12 border-2 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
-      <span className="tracking-tighter text-sm md:text-base">MAX TUNING MAG // ISSUE #04</span>
-      <span className="text-xs md:text-sm bg-black text-yellow-400 px-2 py-0.5 rounded-sm">SPECIAL DIY ISSUE!</span>
-    </div>
-
-    {/* Main Cover Body */}
-    <div className="z-10 my-auto flex flex-col items-center text-center">
-      {/* Magazine Title */}
-      <div className="relative mb-2">
-        <h1 className="text-6xl md:text-9xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-500 to-cyan-400 drop-shadow-[0_5px_5px_rgba(0,0,0,1)] uppercase -skew-x-6">
-          SMIRNOMOBIL
-        </h1>
-        <div className="absolute -top-6 -right-4 bg-red-600 text-white font-black text-xs md:text-sm px-3 py-1 rotate-12 border-2 border-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] animate-pulse">
-          EXTREME SERVO SPEC!
-        </div>
-      </div>
-
-      <p className="text-xl md:text-2xl font-black italic text-cyan-300 tracking-widest uppercase mb-6 bg-black/80 px-4 py-1 border-y-2 border-cyan-400">
-        THE DESKTOP DRIFT KING
-      </p>
-
-      {/* Main Feature Car Image Frame */}
-      <div className="relative w-full max-w-3xl border-4 border-yellow-400 bg-neutral-900 p-2 shadow-[8px_8px_0px_0px_rgba(236,72,153,1)] my-4">
-        <img 
-          src={CAR_IMAGE} 
-          alt="The Smirnomobil" 
-          className="w-full h-[40vh] md:h-[48vh] object-cover filter contrast-125 saturate-150"
-        />
-        
-        {/* Y2K Sticker Badges Overlay */}
-        <div className="absolute -bottom-4 -left-4 bg-pink-600 text-yellow-300 font-black text-sm md:text-lg p-2 border-2 border-black -rotate-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-          ★ DUAL MG90S POWERED ★
-        </div>
-        <div className="absolute -top-4 -right-4 bg-cyan-400 text-black font-black text-xs md:text-sm p-2 border-2 border-black rotate-6 shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]">
-          2x12 PSU MODDED!
-        </div>
-      </div>
-
-      {/* Feature Bullet Stickers */}
-      <div className="flex flex-wrap justify-center gap-3 mt-4 text-xs md:text-sm font-black italic">
-        <span className="bg-lime-400 text-black px-3 py-1 border-2 border-black -skew-x-12 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-          ESP32-C3 DUAL-CORE
-        </span>
-        <span className="bg-yellow-400 text-black px-3 py-1 border-2 border-black -skew-x-12 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-          3X TRI-RADAR SENSORS
-        </span>
-        <span className="bg-fuchsia-500 text-white px-3 py-1 border-2 border-black -skew-x-12 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-          USB TYPE-C PIT PORT
-        </span>
-        <span className="bg-red-600 text-white px-3 py-1 border-2 border-black -skew-x-12 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-          3x AA NITRO CELL
-        </span>
-      </div>
-    </div>
-
-    {/* Footer */}
-    <div className="z-10 text-center font-black text-xs text-yellow-300 tracking-widest uppercase bg-neutral-900 border-t-2 border-yellow-400 py-1">
-      ▼ SCROLL DOWN FOR TUNING SPECS ▼
-    </div>
-  </div>
-);
-
-const PageDrivetrain = () => (
-  <div className="min-h-screen bg-neutral-950 text-white flex flex-col md:flex-row snap-start relative border-t-8 border-yellow-400">
-    <div className="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-center z-10">
-      <div className="inline-block bg-red-600 text-yellow-300 font-black italic px-3 py-1 text-xs w-max -skew-x-12 mb-4 border border-black shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]">
-        SECTION 01 // TWIN TORQUE
-      </div>
-      <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-yellow-400 mb-6 uppercase -skew-x-6 drop-shadow-[3px_3px_0px_0px_rgba(225,29,72,1)]">
-        TWIN MG90S<br/>SERVO DRIVE
-      </h2>
-      
-      <p className="text-base md:text-lg text-neutral-300 font-bold mb-4 leading-relaxed bg-neutral-900 p-4 border-l-4 border-pink-500 shadow-md">
-        Standard motors are for amateurs. The <span className="text-yellow-400 font-black">SMIRNOMOBIL</span> rocks a full dual-motor rear end driven by micro metal-geared MG90s servos!
-      </p>
-      <p className="text-sm md:text-base text-neutral-400 mb-6 leading-relaxed">
-        Forget plastic stripping under stress. These metal gear trains deliver brutal direct-drive force straight to the rubber, giving the Smirnomobil instant steering response and razor-sharp desktop slalom performance.
-      </p>
-
-      {/* 2000s Stat Box */}
-      <div className="grid grid-cols-2 gap-4 bg-yellow-400 text-black p-4 border-4 border-black -skew-x-3 shadow-[6px_6px_0px_0px_rgba(236,72,153,1)]">
-        <div>
-          <div className="text-3xl md:text-4xl font-black italic">2.2 KG/CM</div>
-          <div className="text-xs font-black tracking-wider uppercase">STALL TORQUE</div>
-        </div>
-        <div>
-          <div className="text-3xl md:text-4xl font-black italic">100% METAL</div>
-          <div className="text-xs font-black tracking-wider uppercase">INTERNAL GEARS</div>
-        </div>
-      </div>
-    </div>
-
-    <div className="w-full md:w-1/2 p-6 flex items-center justify-center relative bg-neutral-900 overflow-hidden">
-      <div className="relative border-4 border-cyan-400 p-2 bg-black shadow-[8px_8px_0px_0px_rgba(250,204,21,1)]">
-        <img 
-          src={CAR_IMAGE} 
-          alt="Motor Bay" 
-          className="w-full h-[40vh] md:h-[60vh] object-cover scale-125 origin-bottom contrast-125"
-        />
-        <div className="absolute top-4 left-4 bg-red-600 text-white text-xs font-black px-2 py-1 uppercase -skew-x-12">
-          SERVO ENGINE BAY
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const PageBrain = () => (
-  <div className="min-h-screen bg-black text-white flex flex-col md:flex-row snap-start relative border-t-8 border-cyan-400">
-    <div className="w-full md:w-1/2 p-6 flex items-center justify-center order-2 md:order-1 relative bg-neutral-950">
-      <div className="relative border-4 border-pink-500 p-2 bg-black shadow-[8px_8px_0px_0px_rgba(34,211,238,1)]">
-        <img 
-          src={CAR_IMAGE} 
-          alt="Brain ESP32" 
-          className="w-full h-[40vh] md:h-[60vh] object-cover scale-150 origin-center contrast-150"
-        />
-        <div className="absolute bottom-4 right-4 bg-cyan-400 text-black text-xs font-black px-3 py-1 uppercase -skew-x-12 border border-black">
-          ESP32-C3 SILICON BRAIN
-        </div>
-      </div>
-    </div>
-
-    <div className="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-center order-1 md:order-2 z-10">
-      <div className="inline-block bg-cyan-400 text-black font-black italic px-3 py-1 text-xs w-max -skew-x-12 mb-4 border border-black shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]">
-        SECTION 02 // BRAIN & TELEMETRY
-      </div>
-      <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-cyan-300 mb-6 uppercase -skew-x-6 drop-shadow-[3px_3px_0px_0px_rgba(236,72,153,1)]">
-        DUAL-CORE<br/>ESP32-C3
-      </h2>
-      
-      <p className="text-base md:text-lg text-neutral-300 font-bold mb-4 leading-relaxed bg-neutral-900 p-4 border-l-4 border-yellow-400">
-        Under the hood of the <span className="text-cyan-300 font-black">SMIRNOMOBIL</span> lies an ESP32-C3 dual-core silicon brain running high-speed telemetry over Wi-Fi & Bluetooth LE.
-      </p>
-      
-      <p className="text-sm md:text-base text-neutral-400 mb-6 leading-relaxed">
-        Need to tune your ignition mapping or steering code? The onboard <strong>USB Type-C port</strong> acts as a pit-stop interface for instant firmware flashing. No slow serial adaptors, just pure digital speed!
-      </p>
-
-      <div className="flex flex-col gap-3 font-black">
-        <div className="flex items-center gap-3 bg-fuchsia-600 text-white p-3 border-2 border-black -skew-x-6 shadow-[4px_4px_0px_0px_rgba(250,204,21,1)]">
-          <Zap className="text-yellow-300" />
-          <span>USB TYPE-C SUPERCHARGED FLASHING</span>
-        </div>
-        <div className="flex items-center gap-3 bg-lime-400 text-black p-3 border-2 border-black -skew-x-6 shadow-[4px_4px_0px_0px_rgba(236,72,153,1)]">
-          <Radio className="text-black" />
-          <span>2.4GHz WIRELESS TELEMETRY LINK</span>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const PageSensors = () => (
-  <div className="min-h-screen bg-neutral-950 text-white flex flex-col justify-center p-6 md:p-12 snap-start relative border-t-8 border-lime-400">
-    <div className="z-10 max-w-6xl mx-auto w-full">
-      <div className="text-center mb-10">
-        <div className="inline-block bg-lime-400 text-black font-black italic px-4 py-1 text-xs -skew-x-12 mb-3 border border-black shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]">
-          SECTION 03 // ADAS TECH
-        </div>
-        <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-lime-400 uppercase -skew-x-6 drop-shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          TRI-RADAR NIGHT-VISION!
-        </h2>
-        <p className="text-base md:text-xl text-neutral-300 font-bold max-w-2xl mx-auto mt-2 bg-black/80 p-2 border border-lime-400">
-          3x Distance Sensors create a 180° obstacle detection perimeter around the Smirnomobil fascia!
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Sensor Left */}
-        <div className="bg-neutral-900 border-4 border-yellow-400 p-6 -skew-x-3 shadow-[6px_6px_0px_0px_rgba(236,72,153,1)]">
-          <div className="bg-yellow-400 text-black font-black px-2 py-1 text-xs w-max mb-4">LEFT FLANK</div>
-          <h3 className="text-2xl font-black italic text-yellow-300 mb-2">PORT RADAR</h3>
-          <p className="text-xs md:text-sm text-neutral-300 font-semibold leading-relaxed">
-            Continuously monitors wall clearance on tight indoor tracks to prevent bodywork scrapes at high speeds.
-          </p>
-        </div>
-
-        {/* Sensor Center */}
-        <div className="bg-red-600 border-4 border-black p-6 -skew-x-3 shadow-[6px_6px_0px_0px_rgba(250,204,21,1)] text-white">
-          <div className="bg-black text-yellow-400 font-black px-2 py-1 text-xs w-max mb-4">CENTER APEX</div>
-          <h3 className="text-2xl font-black italic text-white mb-2">FRONTAL IMPACT SHIELD</h3>
-          <p className="text-xs md:text-sm text-neutral-100 font-semibold leading-relaxed">
-            Main collision avoidance sensor. Automatically triggers emergency braking if obstacles cross the path!
-          </p>
-        </div>
-
-        {/* Sensor Right */}
-        <div className="bg-neutral-900 border-4 border-cyan-400 p-6 -skew-x-3 shadow-[6px_6px_0px_0px_rgba(163,230,53,1)]">
-          <div className="bg-cyan-400 text-black font-black px-2 py-1 text-xs w-max mb-4">RIGHT FLANK</div>
-          <h3 className="text-2xl font-black italic text-cyan-300 mb-2">STARBOARD RADAR</h3>
-          <p className="text-xs md:text-sm text-neutral-300 font-semibold leading-relaxed">
-            Feeds real-time distance telemetry back to the ESP32-C3 to balance high-speed cornering trajectories.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const PagePower = () => (
-  <div className="min-h-screen bg-yellow-400 text-black flex flex-col md:flex-row snap-start relative border-t-8 border-black">
-    {/* Left Side Spec */}
-    <div className="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-center border-b-4 md:border-b-0 md:border-r-4 border-black bg-yellow-400">
-      <div className="inline-block bg-black text-yellow-400 font-black italic px-3 py-1 text-xs w-max -skew-x-12 mb-4">
-        SECTION 04 // POWERPLANT
-      </div>
-      <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter text-black mb-6 uppercase -skew-x-6 drop-shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]">
-        4.5V UNLEASHED!
-      </h2>
-
-      <div className="space-y-6">
-        <div className="bg-black text-white p-4 border-2 border-white -skew-x-3 shadow-[4px_4px_0px_0px_rgba(236,72,153,1)]">
-          <h3 className="text-xl font-black italic text-yellow-300 mb-1">3x AA BATTERY CELL</h3>
-          <p className="text-xs md:text-sm text-neutral-300 font-semibold">
-            Pure naturally aspirated 4.5V battery juice. High availability, instant swap times, zero battery waiting!
-          </p>
-        </div>
-
-        <div className="bg-fuchsia-600 text-white p-4 border-2 border-black -skew-x-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          <h3 className="text-xl font-black italic text-cyan-300 mb-1">2x12 HEAVY-DUTY PSU CONNECTORS</h3>
-          <p className="text-xs md:text-sm text-neutral-100 font-semibold">
-            Industrial-grade 24-pin style power distribution harness guarantees zero voltage drop to the twin servos under full load.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    {/* Right Side Verdict */}
-    <div className="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-center bg-black text-white relative">
-      <div className="border-4 border-yellow-400 p-6 bg-neutral-900 shadow-[8px_8px_0px_0px_rgba(236,72,153,1)]">
-        <div className="bg-red-600 text-yellow-300 font-black italic px-3 py-1 text-sm inline-block -skew-x-12 mb-4">
-          ★ TUNER VERDICT ★
-        </div>
-        
-        <h3 className="text-3xl font-black italic text-yellow-400 mb-4 uppercase">
-          10/10 DESKTOP BEAST!
-        </h3>
-        
-        <p className="text-sm md:text-base text-neutral-300 font-bold leading-relaxed mb-4">
-          "The Smirnomobil is a masterclass in custom engineering. Combining a dual-core ESP32-C3 brain, metal-geared MG90s servos, and tri-sensor radar onto a 3x AA frame makes this one of the coolest DIY micro builds of the decade!"
-        </p>
-
-        <div className="mt-6 pt-4 border-t-2 border-neutral-800 flex justify-between items-center text-xs font-black italic text-yellow-400">
-          <span>SMIRNOMOBIL SPECIAL EDITION</span>
-          <span className="bg-yellow-400 text-black px-2 py-1 -skew-x-12">RACE READY</span>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const App = () => {
-  return (
-    <div className="h-screen w-full overflow-y-auto snap-y snap-mandatory bg-black font-sans hide-scrollbar">
-      <style dangerouslySetInnerHTML={{__html: `
-        .hide-scrollbar::-webkit-scrollbar {
-          display: none;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIRNOMOBIL - 2000s Tuning Magazine</title>
+    <style>
+        /* Classic 2000s Tuning Magazine Stylesheet (Pure CSS) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .hide-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Impact, Arial, sans-serif;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            height: 100vh;
         }
-      `}} />
-      
-      <PageCover />
-      <PageDrivetrain />
-      <PageBrain />
-      <PageSensors />
-      <PagePower />
-    </div>
-  );
-};
 
-export default App;
+        .page {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+            position: relative;
+            box-sizing: border-box;
+            border-bottom: 10px solid #facc15;
+        }
 
+        /* Cover Page Specifics */
+        .cover-bg {
+            background: linear-gradient(135deg, #111 0%, #000 100%);
+        }
 
+        .top-banner {
+            background-color: #facc15;
+            color: #000;
+            padding: 10px 20px;
+            font-style: italic;
+            font-size: 1.2rem;
+            transform: skewX(-10deg);
+            border: 3px solid #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 4px 4px 0px #fff;
+        }
+
+        .magazine-title {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .magazine-title h1 {
+            font-size: 6rem;
+            font-style: italic;
+            text-transform: uppercase;
+            color: #facc15;
+            text-shadow: 4px 4px 0px #ec4899, 8px 8px 0px #22d3ee;
+            transform: skewX(-6deg);
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            background-color: #000;
+            color: #22d3ee;
+            display: inline-block;
+            padding: 5px 20px;
+            font-size: 1.5rem;
+            font-style: italic;
+            border-top: 2px solid #22d3ee;
+            border-bottom: 2px solid #22d3ee;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .car-frame {
+            border: 5px solid #facc15;
+            background: #111;
+            padding: 5px;
+            max-width: 700px;
+            margin: 20px auto;
+            position: relative;
+            box-shadow: 8px 8px 0px #ec4899;
+        }
+
+        .car-frame img {
+            width: 100%;
+            height: 35vh;
+            object-fit: cover;
+            filter: contrast(120%) saturate(140%);
+        }
+
+        .sticker {
+            position: absolute;
+            background: #ec4899;
+            color: #facc15;
+            padding: 8px 15px;
+            font-weight: bold;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0px #000;
+            font-size: 1rem;
+            transform: rotate(-5deg);
+        }
+
+        .sticker-top {
+            top: -15px;
+            right: -10px;
+            background: #22d3ee;
+            color: #000;
+            transform: rotate(6deg);
+        }
+
+        .specs-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #a3e635;
+            color: #000;
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 2px solid #000;
+            transform: skewX(-10deg);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* Two-column layout pages */
+        .content-split {
+            display: flex;
+            height: 100%;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .col-left {
+            flex: 1;
+        }
+
+        .col-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-tag {
+            background-color: #dc2626;
+            color: #facc15;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            display: inline-block;
+            transform: skewX(-10deg);
+            border: 2px solid #000;
+            margin-bottom: 15px;
+            box-shadow: 2px 2px 0px #fff;
+        }
+
+        h2.page-heading {
+            font-size: 4rem;
+            text-transform: uppercase;
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 20px;
+            color: #facc15;
+            text-shadow: 3px 3px 0px #dc2626;
+            transform: skewX(-4deg);
+        }
+
+        p.text-body {
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ccc;
+            background: #111;
+            padding: 15px;
+            border-left: 5px solid #ec4899;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: #facc15;
+            color: #000;
+            padding: 15px;
+            border: 4px solid #000;
+            transform: skewX(-3deg);
+            box-shadow: 6px 6px 0px #ec4899;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-style: italic;
+        }
+
+        .stat-item span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Grid for sensors page */
+        .sensor-grid {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .sensor-card {
+            background: #111;
+            border: 4px solid #facc15;
+            padding: 20px;
+            flex: 1;
+            transform: skewX(-3deg);
+            box-shadow: 6px 6px 0px #ec4899;
+        }
+
+        .sensor-card h3 {
+            color: #22d3ee;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .sensor-card p {
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .footer-scroll {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #facc15;
+            letter-spacing: 2px;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page cover-bg">
+        <div class="top-banner">
+            <span>MAX TUNING MAG // ISSUE #04</span>
+            <span>SPECIAL DIY ISSUE!</span>
+        </div>
         
+        <div class="magazine-title">
+            <h1>SMIRNOMOBIL</h1>
+            <div class="subtitle">THE DESKTOP DRIFT KING</div>
+            
+            <div class="car-frame">
+                <div class="sticker">★ DUAL MG90S POWERED ★</div>
+                <div class="sticker sticker-top">2x12 PSU MODDED!</div>
+                <img src="1000037058.jpg" alt="The Smirnomobil">
+            </div>
+
+            <div class="specs-badges">
+                <span class="badge">ESP32-C3 DUAL-CORE</span>
+                <span class="badge">3X TRI-RADAR SENSORS</span>
+                <span class="badge">USB TYPE-C PIT PORT</span>
+                <span class="badge">3x AA NITRO CELL</span>
+            </div>
+        </div>
+
+        <div class="footer-scroll">▼ SCROLL DOWN FOR TUNING SPECS ▼</div>
+    </div>
+
+    <div class="page" style="background-color: #0a0a0a;">
+        <div class="top-banner" style="background-color: #22d3ee;">
+            <span>SECTION 01 // POWERTRAIN TUNING</span>
+            <span>HARDWARE SPECS</span>
+        </div>
+
+        <div class="content-split">
+            <div class="col-left">
+                <span class="section-tag">TWIN MOTOR SETUP</span>
+                <h2 class="page-heading">TWIN MG90S<br>SERVO DRIVE</h2>
+                <p class="text-body">
+                    Standard plastic gears are for amateurs. The <strong>SMIRNOMOBIL</strong> rocks a full dual-motor rear end driven by micro metal-geared MG90s servos for direct-drive torque!
+                </p>
+                <div class="stat-box">
+                    <div class="stat-item">
+                        <h3>2.2 KG</h3>
+                        <span>Stall Torque</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <span>Metal Gears</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-right">
+                <div class="car-frame" style="border-color: #22d3ee; box-shadow: 8px 8px 0px #facc15;">
+                    <img src="1000037058.jpg" alt="Motor Bay" style="transform: scale(1.3);">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-scroll">PAGE 02 / 05</div>
+    </div>
+
+    <div class="page" style="background-color: #000;">
+        <div class="top-banner" style="background-color: #ec4899; color: #fff;">
+            <span>SECTION 02 // SILICON & TELEMETRY</span>
+            <span>CHIP REVEAL</span>
+        </div>
+
+        <div class="content-split">
+            <div class="col-right">
+                <div class="car-frame" style="border-color: #ec4899; box-shadow: 8px 8px 0px #22d3ee;">
+                    <img src="1000037058.jpg" alt="ESP32 Brain" style="transform: scale(1.3);">
+                </div>
+            </div>
+            <div class="col-left">
+                <span class="section-tag" style="background-color: #22d3ee; color: #000;">ESP32-C3 CHIPSET</span>
+                <h2 class="page-heading" style="color: #22d3ee; text-shadow: 3px 3px 0px #ec4899;">DUAL-CORE<br>BRAIN</h2>
+                <p class="text-body" style="border-left-color: #22d3ee;">
+                    Under the hood lies an ESP32-C3 dual-core microcontroller running high-speed telemetry over Wi-Fi, equipped with an onboard <strong>USB Type-C port</strong> for instant code flashes!
+                </p>
+                <div style="background: #22d3ee; color: #000; padding: 15px; font-weight: bold; border: 2px solid #000;">
+                    ⚡ USB-C SUPERCHARGED PIT PORT & 2.4GHz WIRELESS LINK
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-scroll">PAGE 03 / 05</div>
+    </div>
+
+    <div class="page" style="background-color: #050505;">
+        <div class="top-banner" style="background-color: #a3e635; color: #000;">
+            <span>SECTION 03 // ADAS TECH</span>
+            <span>SPATIAL RADAR</span>
+        </div>
+
+        <div>
+            <span class="section-tag" style="background-color: #a3e635; color: #000;">180° PERIMETER SCAN</span>
+            <h2 class="page-heading" style="color: #a3e635; text-shadow: 3px 3px 0px #000;">TRI-RADAR ARRAY</h2>
+            
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <h3>PORT FLANK</h3>
+                    <p>Continuously monitors wall clearance on tight indoor tracks to prevent bodywork scrapes at high speeds.</p>
+                </div>
+                <div class="sensor-card" style="border-color: #dc2626; background: #1a0505;">
+                    <h3>APEX SHIELD</h3>
+                    <p>Main frontal obstacle avoidance radar. Automatically triggers emergency braking if objects cross the path.</p>
+                </div>
+                <div class="sensor-card" style="border-color: #22d3ee;">
+                    <h3>STARBOARD FLANK</h3>
+                    <p>Feeds real-time distance telemetry back to the ESP32 core to balance high-speed cornering trajectories.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-scroll">PAGE 04 / 05</div>
+    </div>
+
+    <div class="page" style="background-color: #facc15; color: #000; border-bottom: none;">
+        <div class="top-banner" style="background-color: #000; color: #facc15;">
+            <span>SECTION 04 // POWER & VERDICT</span>
+            <span>FINAL LAP</span>
+        </div>
+
+        <div class="content-split">
+            <div class="col-left">
+                <span class="section-tag" style="background-color: #000; color: #facc15;">4.5V CELL SYSTEM</span>
+                <h2 class="page-heading" style="color: #000; text-shadow: 3px 3px 0px #fff;">RAW 4.5V<br>POWERPLANT</h2>
+                <p class="text-body" style="background: #000; color: #fff; border-left-color: #facc15;">
+                    Powered by a <strong>3x AA battery pack</strong> and industrial-grade <strong>2x12 PSU connectors</strong>, ensuring zero voltage sag under full servo acceleration!
+                </p>
+            </div>
+            <div class="col-right">
+                <div style="background: #000; color: #fff; border: 4px solid #000; padding: 25px; box-shadow: 8px 8px 0px #ec4899;">
+                    <span style="background: #dc2626; color: #facc15; padding: 3px 8px; font-size: 0.8rem; font-weight: bold;">★ TUNER VERDICT ★</span>
+                    <h3 style="font-size: 2rem; color: #facc15; margin: 10px 0;">10/10 DESKTOP BEAST!</h3>
+                    <p style="font-family: Arial; font-size: 0.9rem; color: #bbb; line-height: 1.5;">
+                        "Combining a dual-core ESP32 brain, metal MG90s servos, and tri-radar tech onto a 3x AA frame makes the Smirnomobil an absolute engineering masterpiece."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-scroll" style="color: #000;">END OF SMIRNOMOBIL MAGAZINE ISSUE</div>
+    </div>
+
+</body>
+</html>
